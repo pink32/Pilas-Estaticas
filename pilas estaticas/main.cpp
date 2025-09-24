@@ -1,101 +1,102 @@
 #include <iostream>
-#include <string>
 #define TAM 50
 
-// Clase Empleado
+// ---------------- CLASE EMPLEADO ----------------
 class Empleado {
 private:
-    std::string nombre;
     int id;
+    float salario;
 public:
-    Empleado() : nombre(""), id(0) {}
-    Empleado(std::string nom, int i) : nombre(nom), id(i) {}
-    
+    Empleado() : id(0), salario(0.0) {}
+    Empleado(int i, float s) : id(i), salario(s) {}
+
     void mostrar() const {
-        std::cout << "ID: " << id << ", Nombre: " << nombre << std::endl;
+        std::cout << "ID: " << id << " | Salario: $" << salario << std::endl;
+    }
+
+    void capturar() {
+        std::cout << "Ingrese ID: ";
+        std::cin >> id;
+        std::cout << "Ingrese salario: ";
+        std::cin >> salario;
     }
 };
 
-// Clase Pila
+// CLASE PILA
 class Pila {
 private:
     Empleado datos[TAM];
-    int tope;
+    int ult;
 public:
-    Pila() : tope(-1) {}
-    
-    bool vacia() const {
-        return tope == -1;
-    }
+    Pila() : ult(-1) {}
 
-    bool llena() const {
-        return tope == TAM - 1;
-    }
+    bool vacia() const { return ult == -1; }
+    bool llena() const { return ult == TAM - 1; }
 
-    bool push(const Empleado& emp) {
+    bool push(const Empleado& e) {
         if (llena()) {
-            std::cout << "Pila llena, no se puede insertar.\n";
+            std::cout << "\nLa pila esta llena\n";
             return false;
         }
-        datos[++tope] = emp;
+        datos[++ult] = e;
         return true;
     }
 
     bool pop() {
         if (vacia()) {
-            std::cout << "Pila vacía, no se puede eliminar.\n";
+            std::cout << "\nLa pila esta vacia\n";
             return false;
         }
-        tope--;
+        ult--;
         return true;
     }
 
     Empleado top() const {
         if (vacia()) {
-            std::cout << "Pila vacía.\n";
-            return Empleado(); // Devuelve un objeto vacío
+            std::cout << "\nLa pila esta vacia\n";
+            return Empleado();
         }
-        return datos[tope];
+        return datos[ult];
     }
 };
 
-// Función principal con menú
+// main
 int main() {
-    Pila pila;
+    Pila mipila;
     int opcion;
-    std::string nombre;
-    int id;
 
     do {
-        std::cout << "\n--- MENU ---\n";
         std::cout << "1. Push\n";
         std::cout << "2. Pop\n";
         std::cout << "3. Top\n";
         std::cout << "4. Salir\n";
-        std::cout << "Opción: ";
+        std::cout << "Elige una opcion: ";
         std::cin >> opcion;
 
         switch (opcion) {
-        case 1:
-            std::cout << "Ingrese nombre del empleado: ";
-            std::cin >> nombre;
-            std::cout << "Ingrese ID del empleado: ";
-            std::cin >> id;
-            pila.push(Empleado(nombre, id));
+        case 1: {
+            Empleado e;
+            e.capturar();
+            mipila.push(e);
             break;
+        }
         case 2:
-            pila.pop();
+            mipila.pop();
             break;
-        case 3:
-            pila.top().mostrar();
+        case 3: {
+            Empleado e = mipila.top();
+            if (!mipila.vacia()) {
+                std::cout << "Empleado en la cima:\n";
+                e.mostrar();
+            }
             break;
+        }
         case 4:
-            std::cout << "Saliendo del programa...\n";
+            std::cout << "\nSaliendo del programa...\n";
             break;
         default:
-            std::cout << "Opción inválida.\n";
+            std::cout << "\nOpcion invalida\n";
         }
-
     } while (opcion != 4);
 
     return 0;
